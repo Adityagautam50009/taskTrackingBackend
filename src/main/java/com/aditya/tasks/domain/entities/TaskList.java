@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Data
@@ -26,7 +27,10 @@ public class TaskList {
     @Column(name="description")
     private String description;
 
-    @OneToMany
+
+//    CascadeType.Remove means if we delete any TaskList the Tasks will be deleted too
+//    CascadeType.Persist means if we save a TaskList the Tasks will be saved too
+    @OneToMany(mappedBy = "task_list", cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
     private List<Task> tasks;
 
     @Column(name="created", nullable = false)
@@ -34,7 +38,6 @@ public class TaskList {
 
     @Column(name="updated", nullable = false)
     private LocalDateTime updated;
-
 
 
 }
