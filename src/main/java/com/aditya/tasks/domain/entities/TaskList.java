@@ -30,7 +30,7 @@ public class TaskList {
 
 //    CascadeType.Remove means if we delete any TaskList the Tasks will be deleted too
 //    CascadeType.Persist means if we save a TaskList the Tasks will be saved too
-    @OneToMany(mappedBy = "task_list", cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
+    @OneToMany(mappedBy = "taskList", cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
     private List<Task> tasks;
 
     @Column(name="created", nullable = false)

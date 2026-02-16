@@ -1,7 +1,9 @@
 package com.aditya.tasks.mappers.impl;
 
 import com.aditya.tasks.domain.dto.TaskListDto;
+import com.aditya.tasks.domain.entities.Task;
 import com.aditya.tasks.domain.entities.TaskList;
+import com.aditya.tasks.domain.entities.TaskStatus;
 import com.aditya.tasks.mappers.TaskListMapper;
 import com.aditya.tasks.mappers.TaskMapper;
 import lombok.RequiredArgsConstructor;
@@ -33,7 +35,7 @@ public class TaskListMapperImpl implements TaskListMapper {
     }
 
     @Override
-    public TaskListDto fromEntity(TaskList taskList) {
+    public TaskListDto toDto(TaskList taskList) {
         return new TaskListDto(
                 taskList.getId(),
                 taskList.getTitle(),
@@ -41,7 +43,21 @@ public class TaskListMapperImpl implements TaskListMapper {
                 Optional.ofNullable(taskList.getTasks())
                         .map(List::size)
                         .orElse(0),
+                calculateTaskListProgress(taskList.getTasks()),
+                Optional.ofNullable(taskList.getTasks())
+                        .map(tasks -> tasks.stream().map(taskMapper :: toDto).toList())
+                        .orElse(null)
+
 
         );
+    }
+
+    private Double calculateTaskListProgress(List<Task> taskLists) {
+        if(null==taskLists) return null;
+
+        long closedTaskCount = taskLists.stream()
+                .filter(task -> TaskStatus.CLOSED == task.getStatus())
+                .count();
+        return (double) closedTaskCount/taskLists.size();
     }
 }

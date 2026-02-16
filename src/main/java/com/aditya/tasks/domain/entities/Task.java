@@ -37,7 +37,7 @@ public class Task {
 //    FetchType.LAZY mean that the TaskList will not be loaded until it is need
 //    JoinColumn(name="task_id") this specifies the foreign key column name the task table
 
-    @ManyToMany(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name="task_list_id")
     private TaskList taskList;
 

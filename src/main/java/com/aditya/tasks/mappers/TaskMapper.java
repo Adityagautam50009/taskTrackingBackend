@@ -5,5 +5,5 @@ import com.aditya.tasks.domain.entities.Task;
 
 public interface TaskMapper {
     Task fromDto(TaskDto dto);
-    TaskDto fromEntity(Task task);
+    TaskDto toDto(Task task);
 }
