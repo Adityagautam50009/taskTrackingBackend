@@ -15,7 +15,7 @@ public class TaskMapperImpl implements TaskMapper {
                 dto.id(),
                 dto.title(),
                 dto.description(),
-                dto.dueData(),
+                dto.dueDate(),
                 dto.status(),
                 dto.priority(),
                 null,

@@ -10,7 +10,7 @@ public record TaskDto(
         UUID id,
         String title,
         String description,
-        LocalDateTime dueData,
+        LocalDateTime dueDate,
         TaskStatus status,
         TaskPriority priority
 ) {

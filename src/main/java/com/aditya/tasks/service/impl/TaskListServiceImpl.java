@@ -3,6 +3,7 @@ package com.aditya.tasks.service.impl;
 import com.aditya.tasks.domain.entities.TaskList;
 import com.aditya.tasks.repository.TaskListRepository;
 import com.aditya.tasks.service.TaskListService;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -49,6 +50,7 @@ public class TaskListServiceImpl implements TaskListService {
         return taskListRepository.findById(id);
     }
 
+    @Transactional
     @Override
     public TaskList updateTaskList(UUID taskListId, TaskList taskList) {
         if(taskList.getId() == null){
